@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: #0a0a0f;
+  color: #f0fdf4;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #111118;
+}
+::-webkit-scrollbar-thumb {
+  background: #22c55e40;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22c55e80;
+}
+
+/* Selection */
+::selection {
+  background: rgba(34, 197, 94, 0.3);
+  color: #f0fdf4;
+}
+
+/* Smooth transitions */
+a, button {
+  transition: all 0.2s ease;
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-green {
+  background: rgba(34, 197, 94, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(34, 197, 94, 0.15);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #22c55e, #4ade80, #86efac);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-gold {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24, #fcd34d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Noise texture overlay */
+.noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+  z-index: 0;
+}
+
+/* Input styles */
+.input-dark {
+  @apply bg-dark-700 border border-white/10 text-white rounded-xl px-4 py-3 w-full
+  focus:outline-none focus:border-brand-500/50 focus:ring-2 focus:ring-brand-500/20
+  placeholder:text-white/30 transition-all duration-200;
+}
+
+/* Button variants */
+.btn-primary {
+  @apply bg-brand-500 hover:bg-brand-400 text-dark-900 font-semibold px-6 py-3 rounded-xl
+  transition-all duration-200 hover:shadow-lg hover:shadow-brand-500/25 active:scale-95;
+}
+
+.btn-secondary {
+  @apply glass border border-white/10 text-white hover:border-brand-500/40 px-6 py-3 rounded-xl
+  transition-all duration-200 hover:bg-brand-500/10 active:scale-95;
+}
+
+.btn-danger {
+  @apply bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/30 px-4 py-2 rounded-lg
+  transition-all duration-200;
+}
+
+/* Card styles */
+.card-dark {
+  @apply glass rounded-2xl p-6;
+}
+
+/* Status badges */
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+/* Table styles */
+.table-dark {
+  @apply w-full;
+}
+
+.table-dark th {
+  @apply text-left text-white/50 text-sm font-medium pb-3 border-b border-white/10;
+}
+
+.table-dark td {
+  @apply py-4 border-b border-white/5 text-sm;
+}
+
+.table-dark tr:last-child td {
+  @apply border-b-0;
+}
+
+/* Loading animation */
+.loading-dot {
+  @apply w-2 h-2 rounded-full bg-brand-500 animate-bounce;
+}
+
+/* Glow effect */
+.glow-green {
+  box-shadow: 0 0 30px rgba(34, 197, 94, 0.2), 0 0 60px rgba(34, 197, 94, 0.1);
+}
+
+/* Number ball */
+.number-ball {
+  @apply w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg
+  bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg;
+}
+
+.number-ball-gold {
+  @apply w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg
+  bg-gradient-to-br from-gold-400 to-gold-600 text-dark-900 shadow-lg;
+}
